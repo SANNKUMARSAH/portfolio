@@ -1,0 +1,29 @@
+.leetcode{
+    padding:100px 10%;
+    text-align:center;
+}
+
+.leetcode h2{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.leetcode p{
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.leetcode-btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:#f89f1b;
+    color:#fff;
+    text-decoration:none;
+    border-radius:10px;
+    font-size:18px;
+    transition:.3s;
+}
+
+.leetcode-btn:hover{
+    background:#d97706;
+}
