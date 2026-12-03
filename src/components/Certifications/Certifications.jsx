@@ -1,33 +1,36 @@
 import "./Certifications.css";
-import {
-  FaCertificate,
-  FaExternalLinkAlt,
-} from "react-icons/fa";
+import { FaCertificate } from "react-icons/fa";
 
 const certificates = [
+  {
+    title: "Python Web Developer",
+    issuer: "Infosys Foundation and ICT Academy",
+    year: "2025",
+  },
+  {
+    title: "Digital Productivity with AI",
+    issuer: "Passport to Earning (P2E) Skills",
+    year: "2025",
+  },
   {
     title: "Responsive Web Design",
     issuer: "freeCodeCamp",
     year: "2025",
-    link: "#",
   },
   {
     title: "JavaScript Algorithms & Data Structures",
     issuer: "freeCodeCamp",
     year: "2025",
-    link: "#",
   },
   {
     title: "Full Stack Web Development (MERN)",
     issuer: "freeCodeCamp",
     year: "2025",
-    link: "#",
   },
   {
     title: "Python Programming",
     issuer: "Infosys Springboard",
     year: "2025",
-    link: "#",
   },
 ];
 
@@ -43,11 +46,11 @@ const Certifications = () => {
 
       <div className="certificate-grid">
 
-        {certificates.map((item, index) => (
+        {certificates.map((item) => (
 
-          <div className="certificate-card" key={index}>
+          <div className="certificate-card" key={item.title}>
 
-            <FaCertificate className="certificate-icon" />
+            <FaCertificate className="certificate-icon" aria-hidden="true" />
 
             <h3>{item.title}</h3>
 
@@ -55,14 +58,7 @@ const Certifications = () => {
 
             <span>{item.year}</span>
 
-            <a
-              href={item.link}
-              target="_blank"
-              rel="noreferrer"
-            >
-              View Certificate
-              <FaExternalLinkAlt />
-            </a>
+            <p className="certificate-note">Certificate preview unavailable</p>
 
           </div>
 

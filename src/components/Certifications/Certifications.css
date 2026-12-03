@@ -17,7 +17,7 @@
 
 .certificate-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr));
     gap:30px;
 }
 
@@ -54,18 +54,7 @@
     margin-bottom:20px;
 }
 
-.certificate-card a{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    color:white;
-    background:#38bdf8;
-    padding:12px 20px;
-    border-radius:8px;
-    text-decoration:none;
-    transition:.3s;
-}
-
-.certificate-card a:hover{
-    background:#0284c7;
+.certificate-note {
+    color:#cbd5e1;
+    font-size:.9rem;
 }
