@@ -1,4 +1,5 @@
 import "./Projects.css";
+import { useState } from "react";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 
 const github = "https://github.com/SANNKUMARSAH/";
@@ -49,11 +50,18 @@ const projects = [
 ];
 
 export default function Projects() {
+  const [filter, setFilter] = useState("all");
+  const shownProjects = filter === "live" ? projects.filter((project) => project.live) : projects;
+
   return (
     <section className="projects" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
+      <div className="project-filters" role="group" aria-label="Filter projects">
+        <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>All projects</button>
+        <button type="button" aria-pressed={filter === "live"} onClick={() => setFilter("live")}>Live demos</button>
+      </div>
       <div className="project-grid">
-        {projects.map(({ title, description, tech, source, live, label }) => (
+        {shownProjects.map(({ title, description, tech, source, live, label }) => (
           <article className="project-card" key={title}>
             <div className="project-content">
               <h3>{title}</h3>

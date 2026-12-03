@@ -11,13 +11,13 @@ const Navbar = () => {
   const closeMenu = () => setMenu(false);
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main navigation" onKeyDown={(event) => { if (event.key === "Escape") closeMenu(); }}>
 
-      <div className="logo">
+      <a className="logo" href="#home" onClick={closeMenu}>
         Sanni<span>.</span>
-      </div>
+      </a>
 
-      <ul className={menu ? "nav-links active" : "nav-links"}>
+      <ul id="main-navigation" className={menu ? "nav-links active" : "nav-links"}>
         <li><a href="#home" onClick={closeMenu}>Home</a></li>
         <li><a href="#about" onClick={closeMenu}>About</a></li>
         <li><a href="#skills" onClick={closeMenu}>Skills</a></li>
@@ -32,17 +32,22 @@ const Navbar = () => {
       <button
         className="theme-btn"
         onClick={toggleTheme}
+        aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
       >
         {theme === "dark" ? <FaSun /> : <FaMoon />}
       </button>
 
       {/* Mobile Menu */}
-      <div
+      <button
+        type="button"
         className="menu-icon"
-        onClick={() => setMenu(!menu)}
+        aria-label={menu ? "Close menu" : "Open menu"}
+        aria-expanded={menu}
+        aria-controls="main-navigation"
+        onClick={() => setMenu((open) => !open)}
       >
         {menu ? <FaTimes /> : <FaBars />}
-      </div>
+      </button>
 
     </nav>
   );
