@@ -27,12 +27,12 @@ const projects = [
     live: "https://foodexpress-online-ordering.onrender.com",
   },
   {
-    title: "ShopEase Marketplace",
-    description: "An e-commerce catalog with product search, category filters, sorting and product details.",
+    title: "E-Commerce Website",
+    description: "The original e-commerce storefront with product browsing, cart and checkout screens.",
     tech: "HTML · CSS · JavaScript",
-    source: github + "E-Commerce-Website",
-    live: "https://shopease-catalog-demo.onrender.com",
-    label: "Catalog demo",
+    source: github + "E-Commerce-Website/tree/original-code",
+    live: "https://shopease-original.onrender.com",
+    label: "Frontend preview",
   },
   {
     title: "Voxa Virtual Assistant",
