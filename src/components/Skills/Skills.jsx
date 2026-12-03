@@ -1,55 +1,57 @@
 import "./Skills.css";
-import {
-  FaHtml5,
-  FaCss3Alt,
-  FaJs,
-  FaReact,
-  FaNodeJs,
-  FaPython,
-  FaJava,
-  FaGitAlt,
-} from "react-icons/fa";
+import { FaCode, FaDatabase, FaMicrophone, FaServer, FaTools } from "react-icons/fa";
 
-import {
-  SiExpress,
-  SiMongodb,
-  SiMysql,
-  SiCplusplus,
-} from "react-icons/si";
+const groups = [
+  {
+    title: "Frontend",
+    icon: FaCode,
+    skills: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
+    project: { title: "Food Ordering", url: "https://foodexpress-online-ordering.onrender.com" },
+  },
+  {
+    title: "Backend & APIs",
+    icon: FaServer,
+    skills: ["Node.js", "Express", "REST APIs", "Authentication", "Role-based access control"],
+    project: { title: "DIALOR Calling", url: "https://dialor-calling.onrender.com" },
+  },
+  {
+    title: "Databases",
+    icon: FaDatabase,
+    skills: ["MongoDB", "PostgreSQL", "Supabase", "MySQL"],
+  },
+  {
+    title: "AI Integration",
+    icon: FaMicrophone,
+    skills: ["Python", "Gemini API", "Speech Recognition", "Text-to-Speech"],
+    project: { title: "Voxa Virtual Assistant", url: "https://sanni-virtual-assistant-us.onrender.com" },
+  },
+  {
+    title: "Testing & Deployment",
+    icon: FaTools,
+    skills: ["API Testing", "Git & GitHub", "Render", "Vercel"],
+  },
+];
 
-const Skills = () => {
-  const skills = [
-    { icon: <FaHtml5 />, name: "HTML5" },
-    { icon: <FaCss3Alt />, name: "CSS3" },
-    { icon: <FaJs />, name: "JavaScript" },
-    { icon: <FaReact />, name: "React.js" },
-    { icon: <FaNodeJs />, name: "Node.js" },
-    { icon: <SiExpress />, name: "Express.js" },
-    { icon: <SiMongodb />, name: "MongoDB" },
-    { icon: <SiMysql />, name: "MySQL" },
-    { icon: <FaPython />, name: "Python" },
-    { icon: <FaJava />, name: "Java" },
-    { icon: <SiCplusplus />, name: "C++" },
-    { icon: <FaGitAlt />, name: "Git & GitHub" },
-  ];
-
+export default function Skills() {
   return (
-    <section className="skills" id="skills">
-      <h2>My Skills</h2>
-      <p className="subtitle">
-        Technologies I use to build modern applications.
-      </p>
-
+    <section className="skills" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">My Skills</h2>
       <div className="skills-grid">
-        {skills.map((skill, index) => (
-          <div className="skill-card" key={index}>
-            <div className="skill-icon">{skill.icon}</div>
-            <h3>{skill.name}</h3>
-          </div>
+        {groups.map(({ title, icon: Icon, skills, project }) => (
+          <article className="skill-card" key={title}>
+            <h3><Icon aria-hidden="true" /> {title}</h3>
+            <ul className="skill-tags" aria-label={title}>
+              {skills.map((skill) => <li key={skill}>{skill}</li>)}
+            </ul>
+            {project && (
+              <a className="skill-project" href={project.url} target="_blank" rel="noreferrer">
+                View {project.title}
+              </a>
+            )}
+          </article>
         ))}
       </div>
+      <p className="skill-languages"><strong>Additional languages:</strong> Java, C, C++</p>
     </section>
   );
-};
-
-export default Skills;
+}
