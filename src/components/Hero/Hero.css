@@ -1,11 +1,10 @@
 .hero {
-    min-height: min(820px, 100svh);
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(28px, 7vw, 108px);
-    padding: clamp(110px, 13vw, 168px) max(6%, calc((100% - 1280px) / 2)) 64px;
-    background: radial-gradient(ellipse at 85% 20%, var(--halo), transparent 58%), var(--page);
+    padding: clamp(98px, 10vw, 128px) max(6%, calc((100% - 1280px) / 2)) 38px;
+    background: var(--page);
     color: var(--ink);
 }
 
@@ -84,6 +83,6 @@
 }
 
 @media (max-width: 760px) {
-    .hero { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+    .hero { grid-template-columns: minmax(0, 1fr); }
     .hero-right { grid-row: 1; justify-self: start; width: min(50vw, 210px); }
 }

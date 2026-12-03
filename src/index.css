@@ -44,31 +44,31 @@ body.light{
 }
 body,
 body.dark {
-    --page: #0c1220;
-    --band: #101827;
-    --surface: #151f30;
-    --ink: #f5f7fb;
-    --muted: #b8c5d6;
-    --accent: #78ead3;
-    --on-accent: #10231f;
-    --line: #29384a;
-    --halo: #1d544e80;
-    --nav: #0c1220ed;
+    --page: #131a24;
+    --band: #17212f;
+    --surface: #1c2838;
+    --ink: #f2f5fa;
+    --muted: #becbd9;
+    --accent: #9bd8ff;
+    --on-accent: #102337;
+    --line: #314053;
+    --halo: #263a54;
+    --nav: #131a24f5;
     background: var(--page);
     color: var(--ink);
 }
 
 body.light {
-    --page: #f8faf9;
-    --band: #eff4f2;
+    --page: #f5f7fb;
+    --band: #eaf0f7;
     --surface: #fff;
-    --ink: #142921;
-    --muted: #465d54;
-    --accent: #08654f;
+    --ink: #17273a;
+    --muted: #43566c;
+    --accent: #1e5685;
     --on-accent: #fff;
-    --line: #cfdfd8;
-    --halo: #bce2d6a0;
-    --nav: #f8faf9ed;
+    --line: #cfdae7;
+    --halo: #dce9f8;
+    --nav: #f5f7fbf5;
     background: var(--page);
     color: var(--ink);
 }
@@ -84,10 +84,10 @@ body { font-family: "Inter", system-ui, -apple-system, sans-serif; }
     color: var(--ink);
 }
 
-#root :is(.about, .experience, .education, .contact) { background: var(--band); }
+
 
 #root :is(.about, .skills, .experience, .projects, .education, .certifications, .contact) {
-    padding-block: clamp(56px, 7vw, 94px);
+    padding-block: clamp(32px, 4.5vw, 56px);
 }
 
 #root :is(.about, .skills, .experience, .projects, .education, .certifications, .contact) h2 {
@@ -178,3 +178,46 @@ body { font-family: "Inter", system-ui, -apple-system, sans-serif; }
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+#root :is(.about-title, .github h2, .leetcode h2) {
+    margin-bottom: 22px;
+}
+
+#root :is(.exp-subtitle, .education-subtitle, .cert-subtitle, .contact-subtitle) {
+    margin: 8px 0 24px;
+}
+
+#root :is(.about-container, .education-container, .certificate-grid, .project-grid, .contact-container) {
+    gap: clamp(14px, 2vw, 24px);
+}
+
+#root .timeline-item { margin-bottom: 20px; }
+#root .timeline-item:last-child { margin-bottom: 0; }
+#root .about-right { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#root .about-right .card { padding: 16px; text-align: left; }
+#root .about-right .card svg { font-size: 24px; margin-bottom: 6px; color: var(--accent); }
+#root .skills-grid { margin-top: 24px; }
+#root .project-grid { margin-top: 18px; }
+
+#root :is(.github, .leetcode) {
+    padding: clamp(24px, 4vw, 44px) 8%;
+    background: var(--page);
+    color: var(--ink);
+}
+
+#root :is(.github, .leetcode) h2 {
+    font-size: clamp(1.55rem, 3vw, 2rem);
+    letter-spacing: -.04em;
+}
+
+#root .github-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    align-items: start;
+    justify-items: center;
+    gap: 12px;
+}
+
+#root .leetcode p { margin-bottom: 14px; color: var(--muted); }
+#root .leetcode-btn { background: var(--surface); color: var(--accent); border: 1px solid var(--line); padding: 9px 15px; }
+#root .footer { padding-block: 28px 16px; border-top: 1px solid var(--line); }
