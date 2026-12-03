@@ -1,5 +1,4 @@
 import "./Certifications.css";
-import { FaCertificate } from "react-icons/fa";
 
 const certificates = [
   {
@@ -15,24 +14,22 @@ const certificates = [
     year: "2025",
   },
   {
-    title: "Responsive Web Design",
-    issuer: "freeCodeCamp",
-    year: "2025",
+    title: "Data Structures & Algorithms using C",
+    issuer: "Wave Techtronics",
+    preview: "/certificates/dsa-with-c.webp",
+    year: "June–July 2025",
   },
   {
-    title: "JavaScript Algorithms & Data Structures",
-    issuer: "freeCodeCamp",
-    year: "2025",
+    title: "Game Night Edition · Certificate of Participation",
+    issuer: "Google Student Campus Ambassador Program",
+    preview: "/certificates/game-night.webp",
+    year: "April 2026",
   },
   {
-    title: "Full Stack Web Development (MERN)",
-    issuer: "freeCodeCamp",
-    year: "2025",
-  },
-  {
-    title: "Python Programming",
-    issuer: "Infosys Springboard",
-    year: "2025",
+    title: "AI Tools & Claude Workshop",
+    issuer: "be10x",
+    preview: "/certificates/ai-tools-workshop.webp",
+    year: "August 2026",
   },
 ];
 
@@ -52,13 +49,9 @@ const Certifications = () => {
 
           <div className="certificate-card" key={item.title}>
 
-            {item.preview ? (
-              <a className="certificate-preview" href={item.preview} target="_blank" rel="noreferrer">
-                <img src={item.preview} alt={`Open redacted ${item.title} certificate`} loading="lazy" />
-              </a>
-            ) : (
-              <FaCertificate className="certificate-icon" aria-hidden="true" />
-            )}
+            <a className="certificate-preview" href={item.preview} target="_blank" rel="noreferrer">
+              <img src={item.preview} alt={`Open redacted ${item.title} certificate`} loading="lazy" />
+            </a>
 
             <h3>{item.title}</h3>
 
@@ -66,13 +59,9 @@ const Certifications = () => {
 
             <span>{item.year}</span>
 
-            {item.preview ? (
-              <a className="certificate-view" href={item.preview} target="_blank" rel="noreferrer">
-                View redacted certificate
-              </a>
-            ) : (
-              <p className="certificate-note">Certificate preview unavailable</p>
-            )}
+            <a className="certificate-view" href={item.preview} target="_blank" rel="noreferrer">
+              View redacted certificate
+            </a>
 
           </div>
 
