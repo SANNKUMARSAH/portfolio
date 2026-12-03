@@ -1,54 +1,44 @@
 import "./Experience.css";
-import { FaLaptopCode, FaGraduationCap } from "react-icons/fa";
+import { FaFileCode, FaLaptopCode } from "react-icons/fa";
 
-const Experience = () => {
+const roles = [
+  {
+    title: "Full Stack Developer",
+    organization: "Sysacs Technology Private Limited",
+    icon: FaLaptopCode,
+    description:
+      "Worked on Owner and Admin portals for Sysacs Connect CRM, including authentication, role-based access control, and data migration. Tested API integrations, billing workflows, and UI behavior.",
+  },
+  {
+    title: "XML Developer Intern",
+    organization: "Way2Class",
+    dates: "Feb 2026 – Apr 2026",
+    icon: FaFileCode,
+    description:
+      "Converted PDF documentation into structured XML, checked data accuracy, and maintained digital records.",
+  },
+];
+
+export default function Experience() {
   return (
-    <section className="experience" id="experience">
-      <h2>Experience</h2>
-      <p className="exp-subtitle">
-        My learning journey and practical experience.
-      </p>
+    <section className="experience" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <p className="exp-subtitle">Professional experience and internships.</p>
 
       <div className="timeline">
-
-        <div className="timeline-item">
-          <div className="timeline-icon">
-            <FaGraduationCap />
-          </div>
-
-          <div className="timeline-content">
-            <h3>B.Tech in Computer Science Engineering</h3>
-            <span>2022 – 2026</span>
-
-            <p>
-              Dev Bhoomi Uttarakhand University.
-              Studying Data Structures, Algorithms,
-              Web Development, Database Management Systems,
-              Operating Systems and Artificial Intelligence.
-            </p>
-          </div>
-        </div>
-
-        <div className="timeline-item">
-          <div className="timeline-icon">
-            <FaLaptopCode />
-          </div>
-
-          <div className="timeline-content">
-            <h3>Personal Projects & Self Learning</h3>
-            <span>2024 – Present</span>
-
-            <p>
-              Built MERN Stack applications, solved LeetCode problems,
-              created responsive websites, REST APIs, and continuously
-              learning modern web technologies.
-            </p>
-          </div>
-        </div>
-
+        {roles.map(({ title, organization, dates, icon: Icon, description }) => (
+          <article className="timeline-item" key={organization}>
+            <div className="timeline-icon" aria-hidden="true">
+              <Icon />
+            </div>
+            <div className="timeline-content">
+              <h3>{title}</h3>
+              <span>{organization}{dates && ` · ${dates}`}</span>
+              <p>{description}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
-};
-
-export default Experience;
+}
