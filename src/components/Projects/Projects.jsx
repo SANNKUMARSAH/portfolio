@@ -1,115 +1,108 @@
 import "./Projects.css";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+
+const github = "https://github.com/SANNKUMARSAH/";
 
 const projects = [
   {
-    title: "Personal Portfolio",
-    description:
-      "A modern responsive portfolio built using React, Framer Motion and React Icons.",
-    tech: "React • CSS • Framer Motion",
-    github: "https://github.com/SANNKUMARSAH",
-    live: "#",
+    title: "DIALOR Calling",
+    description: "A browser-based CRM for managing leads, contacts, follow-ups and call history.",
+    tech: "TypeScript · Node.js · Supabase",
+    source: github + "DIALOR-CALLING",
+    live: "https://dialor-calling.onrender.com",
   },
   {
-    title: "Myntra Clone",
-    description:
-      "Responsive e-commerce frontend inspired by Myntra using HTML, CSS and JavaScript.",
-    tech: "HTML • CSS • JavaScript",
-    github: "https://github.com/SANNKUMARSAH",
-    live: "#",
+    title: "Office ERP System",
+    description: "An operations dashboard covering employees, attendance, tasks and customer records.",
+    tech: "HTML · CSS · JavaScript",
+    source: github + "Office-ERP-System",
+    live: "https://sanni-office-erp.onrender.com/dashboard.html?demo=1",
+    label: "Read-only demo",
   },
   {
     title: "Online Food Ordering System",
-    description:
-      "Full Stack MERN application with authentication, menu, cart and ordering features.",
-    tech: "React • Node • Express • MongoDB",
-    github: "https://github.com/SANNKUMARSAH",
-    live: "#",
+    description: "A food storefront with menu filters, a cart and a demo checkout.",
+    tech: "React · Express · MongoDB",
+    source: github + "Online-Food-Ordering-System",
+    live: "https://foodexpress-online-ordering.onrender.com",
   },
   {
-    title: "Virtual Voice Assistant",
-    description:
-      "Python based voice assistant using Speech Recognition and Text-to-Speech.",
-    tech: "Python",
-    github: "https://github.com/SANNKUMARSAH",
-    live: "#",
+    title: "ShopEase Marketplace",
+    description: "An e-commerce catalog with product search, category filters, sorting and product details.",
+    tech: "HTML · CSS · JavaScript",
+    source: github + "E-Commerce-Website",
+    live: "https://shopease-catalog-demo.onrender.com",
+    label: "Catalog demo",
+  },
+  {
+    title: "Voxa Virtual Assistant",
+    description: "A Python web assistant with microphone input, Gemini-powered answers and spoken replies.",
+    tech: "Python · JavaScript · Gemini",
+    source: github + "virtual-assistant-ai",
+    live: "https://sanni-virtual-assistant-us.onrender.com",
+  },
+  {
+    title: "Recycling Management System",
+    description: "A frontend prototype for browsing recyclable materials and trying a sample pickup form.",
+    tech: "React · CSS",
+    source: github + "Recycling-Website",
+    live: "https://sanni-recycling-demo.onrender.com",
+    label: "Frontend demo",
+  },
+  {
+    title: "Personal Portfolio",
+    description: "A responsive site presenting projects, experience, education and certificates.",
+    tech: "React · CSS · Framer Motion",
+    source: github + "portfolio",
+    live: "https://portfolio-6pgk.vercel.app/",
   },
   {
     title: "Library Management System",
-    description:
-      "Library management software with CRUD operations and database integration.",
-    tech: "Java • MySQL",
-    github: "https://github.com/SANNKUMARSAH",
-    live: "#",
+    description: "An academic project for managing library records with database-backed CRUD operations.",
+    tech: "Java · MySQL",
   },
   {
-    title: "Recycling Waste Management",
-    description:
-      "Waste collection platform where users can submit recyclable materials online.",
-    tech: "React • Node • MongoDB",
-    github: "https://github.com/SANNKUMARSAH",
-    live: "#",
+    title: "Myntra-Inspired Storefront",
+    description: "A responsive storefront built as a frontend practice project.",
+    tech: "HTML · CSS · JavaScript",
+  },
+  {
+    title: "Anniversary Website",
+    description: "A personal event website with a photo gallery and animated effects.",
+    tech: "HTML · CSS · JavaScript",
+    status: "Private project",
   },
 ];
 
-const Projects = () => {
+export default function Projects() {
   return (
-    <section className="projects" id="projects">
-
-      <h2>Projects</h2>
-
-      <p className="project-subtitle">
-        Some projects I've built while learning and improving my skills.
-      </p>
-
+    <section className="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
       <div className="project-grid">
-
-        {projects.map((project, index) => (
-
-          <div className="project-card" key={index}>
-
-            <div className="project-image">
-              Project {index + 1}
-            </div>
-
+        {projects.map(({ title, description, tech, source, live, label, status }) => (
+          <article className="project-card" key={title}>
             <div className="project-content">
-
-              <h3>{project.title}</h3>
-
-              <p>{project.description}</p>
-
-              <span>{project.tech}</span>
-
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <span>{tech}</span>
               <div className="project-buttons">
-
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <FaGithub /> GitHub
-                </a>
-
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <FaExternalLinkAlt /> Live
-                </a>
-
+                {live ? (
+                  <a href={live} target="_blank" rel="noreferrer" aria-label={`${label || "Live demo"} for ${title}`}>
+                    <FaExternalLinkAlt aria-hidden="true" /> {label || "Live demo"}
+                  </a>
+                ) : (
+                  <p className="project-status">{status || "Live demo unavailable"}</p>
+                )}
+                {source && (
+                  <a href={source} target="_blank" rel="noreferrer" aria-label={`GitHub repository for ${title}`}>
+                    <FaGithub aria-hidden="true" /> GitHub
+                  </a>
+                )}
               </div>
-
             </div>
-
-          </div>
-
+          </article>
         ))}
-
       </div>
-
     </section>
   );
-};
-
-export default Projects;
+}
