@@ -1,5 +1,5 @@
 import "./About.css";
-import { FaUserGraduate, FaCode, FaLaptopCode } from "react-icons/fa";
+import { FaMicrophone, FaCode, FaLaptopCode } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 const About = () => {
@@ -13,7 +13,6 @@ const About = () => {
         transition={{ duration: 0.8 }}
       >
         <h2>About Me</h2>
-        <p>Get to know me better</p>
       </motion.div>
 
       <div className="about-container">
@@ -25,17 +24,14 @@ const About = () => {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h3>Who Am I?</h3>
+          <h3>Full Stack Developer</h3>
 
           <p>
-            I'm <span>Sanni Kumar</span>, a passionate Computer Science
-            Engineering student who enjoys building modern web applications
-            using React, Node.js, Express.js, MongoDB and Python.
+            I'm <span>Sanni Kumar</span>, a B.Tech graduate in Computer Science and Engineering. I build web applications using React, TypeScript, Node.js and Express, with MongoDB or PostgreSQL for data storage.
           </p>
 
           <p>
-            I love solving real-world problems, learning new technologies,
-            and creating beautiful, responsive user interfaces.
+            My work includes CRM portals, authentication, role-based access and API testing. I built Voxa, a Python voice assistant that uses Gemini to answer questions and read replies aloud.
           </p>
 
           <div className="about-info">
@@ -58,19 +54,19 @@ const About = () => {
           <div className="card">
             <FaLaptopCode />
             <h3>Web Development</h3>
-            <p>Building responsive and modern web applications.</p>
+            <p>Responsive interfaces and REST APIs for storefronts and business dashboards.</p>
           </div>
 
           <div className="card">
             <FaCode />
-            <h3>Problem Solving</h3>
-            <p>Strong interest in DSA, algorithms and coding challenges.</p>
+            <h3>CRM Development &amp; Testing</h3>
+            <p>Experience with CRM portals, access controls and frontend-to-API workflows.</p>
           </div>
 
           <div className="card">
-            <FaUserGraduate />
-            <h3>Continuous Learning</h3>
-            <p>Always learning new technologies and improving my skills.</p>
+            <FaMicrophone />
+            <h3>AI Integration</h3>
+            <p>Gemini API integration, microphone input and text-to-speech in Voxa.</p>
           </div>
 
         </motion.div>
