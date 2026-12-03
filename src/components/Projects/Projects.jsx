@@ -42,35 +42,9 @@ const projects = [
     live: "https://sanni-virtual-assistant-us.onrender.com",
   },
   {
-    title: "Recycling Management System",
-    description: "A frontend prototype for browsing recyclable materials and trying a sample pickup form.",
-    tech: "React · CSS",
-    source: github + "Recycling-Website",
-    live: "https://sanni-recycling-demo.onrender.com",
-    label: "Frontend demo",
-  },
-  {
-    title: "Personal Portfolio",
-    description: "A responsive site presenting projects, experience, education and certificates.",
-    tech: "React · CSS · Framer Motion",
-    source: github + "portfolio",
-    live: "https://portfolio-6pgk.vercel.app/",
-  },
-  {
     title: "Library Management System",
     description: "An academic project for managing library records with database-backed CRUD operations.",
     tech: "Java · MySQL",
-  },
-  {
-    title: "Myntra-Inspired Storefront",
-    description: "A responsive storefront built as a frontend practice project.",
-    tech: "HTML · CSS · JavaScript",
-  },
-  {
-    title: "Anniversary Website",
-    description: "A personal event website with a photo gallery and animated effects.",
-    tech: "HTML · CSS · JavaScript",
-    status: "Private project",
   },
 ];
 
@@ -79,7 +53,7 @@ export default function Projects() {
     <section className="projects" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
       <div className="project-grid">
-        {projects.map(({ title, description, tech, source, live, label, status }) => (
+        {projects.map(({ title, description, tech, source, live, label }) => (
           <article className="project-card" key={title}>
             <div className="project-content">
               <h3>{title}</h3>
@@ -91,7 +65,7 @@ export default function Projects() {
                     <FaExternalLinkAlt aria-hidden="true" /> {label || "Live demo"}
                   </a>
                 ) : (
-                  <p className="project-status">{status || "Live demo unavailable"}</p>
+                  <p className="project-status">Live demo unavailable</p>
                 )}
                 {source && (
                   <a href={source} target="_blank" rel="noreferrer" aria-label={`GitHub repository for ${title}`}>
