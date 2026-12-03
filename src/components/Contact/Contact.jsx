@@ -58,7 +58,7 @@ const Contact = () => {
             </a>
 
             <a
-              href="https://linkedin.com/in/sanni-kumar-542994211"
+              href="https://www.linkedin.com/in/sanni-kumar-542994271/"
               target="_blank"
               rel="noreferrer"
             >
