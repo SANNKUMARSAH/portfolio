@@ -58,3 +58,23 @@
     color:#cbd5e1;
     font-size:.9rem;
 }
+
+.certificate-preview {
+    display:block;
+    margin-bottom:20px;
+    border-radius:8px;
+    overflow:hidden;
+    background:#020617;
+}
+
+.certificate-preview img {
+    display:block;
+    width:100%;
+    aspect-ratio:1.4;
+    object-fit:contain;
+}
+
+.certificate-view {
+    color:#7dd3fc;
+    text-underline-offset:3px;
+}

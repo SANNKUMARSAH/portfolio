@@ -5,11 +5,13 @@ const certificates = [
   {
     title: "Python Web Developer",
     issuer: "Infosys Foundation and ICT Academy",
+    preview: "/certificates/python-web-developer.webp",
     year: "2025",
   },
   {
     title: "Digital Productivity with AI",
     issuer: "Passport to Earning (P2E) Skills",
+    preview: "/certificates/digital-productivity-with-ai.webp",
     year: "2025",
   },
   {
@@ -50,7 +52,13 @@ const Certifications = () => {
 
           <div className="certificate-card" key={item.title}>
 
-            <FaCertificate className="certificate-icon" aria-hidden="true" />
+            {item.preview ? (
+              <a className="certificate-preview" href={item.preview} target="_blank" rel="noreferrer">
+                <img src={item.preview} alt={`Open redacted ${item.title} certificate`} loading="lazy" />
+              </a>
+            ) : (
+              <FaCertificate className="certificate-icon" aria-hidden="true" />
+            )}
 
             <h3>{item.title}</h3>
 
@@ -58,7 +66,13 @@ const Certifications = () => {
 
             <span>{item.year}</span>
 
-            <p className="certificate-note">Certificate preview unavailable</p>
+            {item.preview ? (
+              <a className="certificate-view" href={item.preview} target="_blank" rel="noreferrer">
+                View redacted certificate
+              </a>
+            ) : (
+              <p className="certificate-note">Certificate preview unavailable</p>
+            )}
 
           </div>
 
