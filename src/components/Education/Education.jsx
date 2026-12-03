@@ -22,10 +22,10 @@ const Education = () => {
 
           <h4>Dev Bhoomi Uttarakhand University</h4>
 
-          <span>2022 - 2026</span>
+          <span>2022 - 2026 · CGPA 7.24/10</span>
 
           <p>
-            Pursuing Bachelor of Technology in Computer Science Engineering
+            Completed a B.Tech in Computer Science and Engineering
             with a focus on Web Development, Artificial Intelligence,
             Database Management, Operating Systems and Data Structures.
           </p>
