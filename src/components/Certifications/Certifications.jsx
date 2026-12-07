@@ -49,19 +49,18 @@ const Certifications = () => {
 
           <div className="certificate-card" key={item.title}>
 
-            <a className="certificate-preview" href={item.preview} target="_blank" rel="noreferrer">
-              <img src={item.preview} alt={`Open redacted ${item.title} certificate`} loading="lazy" />
-            </a>
-
             <h3>{item.title}</h3>
 
             <h4>{item.issuer}</h4>
 
             <span>{item.year}</span>
 
-            <a className="certificate-view" href={item.preview} target="_blank" rel="noreferrer">
-              View redacted certificate
-            </a>
+            <details className="certificate-disclosure">
+              <summary className="certificate-view">Certificate preview</summary>
+              <a className="certificate-preview" href={item.preview} target="_blank" rel="noreferrer">
+                <img src={item.preview} alt={`Open full-size redacted ${item.title} certificate`} loading="lazy" />
+              </a>
+            </details>
 
           </div>
 
